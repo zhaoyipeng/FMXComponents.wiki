@@ -49,8 +49,9 @@
   end;
 ```
 
-## Loading a Bitmap Image
-To render a BMP image we’ll need to load it into memory and then onto the rendering platform we’re using (in this case the GPU). We can load the image with SDL_LoadBMP which gives us back a SDL_Surface* that we can then take and upload to a SDL_Texture that the renderer is able to use.
+## 加载位图
+要渲染BMP图像，我们需要将其加载到内存中，然后加载到我们正在使用的渲染平台（在这种情况下是GPU）。我们可以使用SDL_LoadBMP加载图像，该函数返回PSDL_Surface指针，我们可以上传到一个SDL_Texture供渲染器使用。<br>
+SDL_LoadBMP需要传入一个filepath参数指定图像的路径，你应该按照你的应用目录结构进行相应的调整，该函数返回一个PSDL_Surface指针，如果发生错误则返回nil。
 
 SDL_LoadBMP takes the filepath of our image, which you should change to match your project structure, and gives us back an SDL_Surface* or NULL if something went wrong.
 
@@ -67,7 +68,7 @@ SDL_LoadBMP takes the filepath of our image, which you should change to match yo
   end;
 ```
 
-With the image loaded we can now upload it to the renderer using SDL_CreateTextureFromSurface. We pass in the rendering context to upload to and the image in memory (the SDL_Surface) and get back the loaded texture, if something went wrong we’ll get back NULL. We’re also done with the original surface at this point so we’ll free it now.
+图像加载后可以通过SDL_CreateTextureFromSurface上传到渲染器使用。我们传入要上传的渲染器上下文和内存中的图像（PSDL_Surface指针）并得到加载的纹理，如果发生错误，我们会得到nil。我们在这里已经得到了窗口和渲染器，所以现在需要释放它们。
 
 ```pascal
   tex := SDL_CreateTextureFromSurface(ren, bmp);
@@ -82,10 +83,9 @@ With the image loaded we can now upload it to the renderer using SDL_CreateTextu
   end;
 ```
 
-Drawing the Texture
-All that’s left to do is get our texture on the screen! First we’ll clear the renderer, then render our texture and then present the updated screen to show the result. Since we want to render the whole image and have it stretch to fill the screen we’ll pass NULL as the source and destination rectangles for SDL_RenderCopy. We’ll also want to keep the window open for a bit so we can see the result before the program exits, so we’ll add in a call to SDL_Delay.
-
-We’ll place all this rendering code within the main loop of our program, which for now will be a simple for loop. Each iteration through our loop we’ll sleep for a second, so we can increase or decrease the counter to make our program run for a longer or shorter period. When we get to event handling we’ll instead track a boolean that indicates if the user wants to quit our program (eg. clicked the X on the window) and exit our loop in that case.
+## 显示纹理
+剩下要做的就是让我们的纹理显示在屏幕上！首先我们要清除渲染器，然后渲染我们的纹理并更新屏幕显示结果。因为我们想图片进行拉伸铺满整个屏幕，我已我们将nil作为源和目标矩形传给SDL_RenderCopy。我们希望窗口在程序推出之前保留一会，以便我方看到显示结果，所以我们添加一个SDL_Delay调用。<br>
+把所有这些渲染代码放在程序的主循环中，使用一个简单的for循环。每次循环我们会休眠一秒钟，增加或减少计数器，可以使程序运行更长或更短的时间。当我们讲到事件处理时，我们将跟踪一个布尔值，确定用户是否要退出程序（如单击窗口上的X），并在这种情况下退出循环。<br>
 
 ```pascal
 for i := 0 to 2 do
@@ -101,8 +101,8 @@ for i := 0 to 2 do
   end;
 ```
 
-## Cleaning Up
-Before we exit we’ve got to destroy all the objects we created through the various SDL_DestroyX functions and quit SDL. Error handling note: previously in the program we may have encountered an error and exited early, in which case we’d have to destroy any SDL objects we had created and quit SDL to properly clean up before exiting. This part of the error handling is omitted from the lessons since they’re such small examples and it helps keep the code a bit shorter, but in a real world program proper error handling and clean up is absolutely required.
+## 清理
+在退出之前我们要通过各种SDL_DestroyX函数销毁所有创建的对象并且退出SDL。错误处理说明：在之前的程序中，我们可能遇到了一个错误并提前退出，在这种情况下，我们必须销毁我们创建的任何SDL对象，并退出SDL以在退出之前正确地清理。错误处理的这一部分从课程中省略了，因为它们是如此小的示例，它有助于使代码缩短一些，但在实际使用的程序中，适当的错误处理和清理是绝对必要的。
 
 ```pascal
 SDL_DestroyTexture(tex);
