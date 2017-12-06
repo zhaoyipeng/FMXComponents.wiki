@@ -111,8 +111,8 @@ SDL_DestroyTexture(tex);
   SDL_Quit();
 ```
 
-## End of Lesson
-If everything went well you should see the image you loaded render over the entire window, wait for 2s and then exit. If you have any problems, make sure you’ve got SDL installed and your project configured properly as discussed in Lesson 0: Setting up SDL, or post a question below.
+## 结束语
+如果一切顺利的话，你应该看到你加载的图像渲染整个窗口，等待2秒，然后退出。如果您有任何问题，请确保按照第0课:SDL配置，安装了SDL，或者在下面留下您的问题。
 
 完整代码如下：
 
