@@ -6,5 +6,5 @@
 
 [Lesson 0: 配置SDL](SetupSDL)<br>
 [Lesson 1: Hello World!](SDLHelloWord)<br>
-[Lesson 2: 不好所有代码放在Main当中](lesson-2-dont-put-everything-in-main)
+[Lesson 2: 不把所有代码放在Main当中](lesson-2-dont-put-everything-in-main)
 
