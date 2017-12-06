@@ -9,7 +9,7 @@
 你可以通过右键另存为下载这张图片。如果你丢了资源或者想要偷看一下我的代码，就从这里抓好了。但切忌复制粘贴！
 
 ## 创建一个SDL Project
-首先在delphi当中File->New->Other，创建一个Console Application，保存为SDLHelloWorld，添加一个新的单元，保存为App.pas。
+首先在delphi当中File->New->Other，创建一个Console Application，保存为Lesson1，添加一个新的单元，保存为uMain.pas。
 
 ## 启动SDL
 使用SDL，我们必须先初始化我们想要使用的SDL的各个子系统。将一组“或”关系的标志作为参数传入到SDL_Init可以完成我们要使用的子系统的初始化。现在我们只需要使用视频子系统，但是将来我们会增加更多的标志，因为我们需要更多的特性。注意使用视频子系统的时候，事件处理子系统会被自动初始化，文件I/O和线程系统也会被默认启动。如果所有的初始化都正确SDL_Init会返回0，如果不是我们将会打印错误并退出。
@@ -128,17 +128,18 @@ program Lesson1;
 uses
   System.SysUtils,
   sdl2 in '..\..\Pascal-SDL-2-Headers-master\sdl2.pas',
-  App in 'App.pas';
+  uMain in 'uMain.pas',
+  res_path in '..\include\res_path.pas';
 
 begin
-  Run;
+  Main;
 end.
 ```
 
 App.pas如下：
 
 ```pascal
-unit App;
+unit uMain;
 
 interface
 
@@ -146,11 +147,11 @@ uses
   sdl2,
   res_path;
 
-function Run: Integer;
+function Main: Integer;
 
 implementation
 
-function Run: Integer;
+function Main: Integer;
 var
   win: PSDL_Window;
   ren: PSDL_Renderer;
