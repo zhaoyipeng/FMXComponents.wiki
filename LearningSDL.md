@@ -4,5 +4,5 @@
 中文：http://adolfans.github.io/sdltutorialcn/sdl-2-dot-0-tutorial-index/<br>
 源码：https://github.com/Twinklebear/TwinklebearDev-Lessons<br>
 
-[1.配置SDL](SetupSDL)<br>
-[2.Hello World!](SDLHelloWord)<br>
+[Lesson 0.配置SDL](SetupSDL)<br>
+[Lesson 1.Hello World!](SDLHelloWord)<br>
