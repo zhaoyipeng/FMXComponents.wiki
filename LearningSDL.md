@@ -1,4 +1,8 @@
-本文参考了http://adolfans.github.io/sdltutorialcn/sdl-2-dot-0-tutorial-index/<br>
+本文参考了以下资料：
+
+英文：http://www.willusher.io/pages/sdl2/<br>
+中文：http://adolfans.github.io/sdltutorialcn/sdl-2-dot-0-tutorial-index/<br>
+源码：https://github.com/Twinklebear/TwinklebearDev-Lessons<br>
 
 [1.配置SDL](SetupSDL)<br>
 [2.Hello World!](SDLHelloWord)<br>
