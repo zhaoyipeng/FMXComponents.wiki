@@ -119,7 +119,7 @@ SDL_DestroyTexture(tex);
 SDLHelloWorld.dpr：
 
 ```pascal
-program SDLHelloWorld;
+program Lesson1;
 
 {$APPTYPE CONSOLE}
 
