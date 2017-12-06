@@ -3,8 +3,11 @@ In this lesson we’ll begin organizing our texture loading and rendering code f
 
 Let’s start by declaring some constants for our window width and height. We’ll need these later on when deciding how to position our images.
 
-const int SCREEN_WIDTH  = 640;
-const int SCREEN_HEIGHT = 480;
+```delphi
+const
+  SCREEN_WIDTH: Integer = 640;
+  SCREEN_HEIGHT: Integer = 480;
+```
 
 
 ## The SDL Error Logger
