@@ -1,3 +1,4 @@
+# 1.配置SDL
 SDL主页在：http://www.libsdl.org/<br>
 首先到官方网站下载最新的运行库(Runtime Binaries)，方便起见，可以选择Windows的x86版本，当前最新的版本是SDL2-2.0.7-win32-x86.zip，其中的SDL2.dll是我们需要的。<br>
 
