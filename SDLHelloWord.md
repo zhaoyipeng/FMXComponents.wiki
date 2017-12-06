@@ -22,8 +22,8 @@
   end;
 ```
 
-## Opening a Window
-We’ll need a window to display our render in, we can create one with SDL_CreateWindow which takes a title for the window, the x and y position to create it at, the window width and height and some flags to set properties of the window and returns an SDL_Window*. This pointer will be NULL if anything went wrong when creating the window. If an error does occur we need to clean up SDL before exiting the program.
+## 打开窗口
+我们需要一个窗口来显示我们的渲染，我们可以使用SDL_CreateWindow创建一个窗口，参数包括窗口标题，X和Y坐标，窗口的宽度和高度以及一些标志来设置窗口的属性，返回一个PSDL_Window指针。如果创建窗口时出错，该指针将为nil。如果发生错误，我们需要在退出程序之前清理SDL。
 
 ```pascal
   win := SDL_CreateWindow('Hello World!', 100, 100, 640, 480, SDL_WINDOW_SHOWN);
@@ -35,8 +35,8 @@ We’ll need a window to display our render in, we can create one with SDL_Creat
   end;
 ```
 
-##Creating a Renderer
-Now we can create a renderer to draw to the window using SDL_CreateRenderer. This function takes the window to associate the renderer with, the index of the rendering driver to be used (or -1 to select the first that meets our requirements) and various flags used to specify what sort of renderer we want. Here we’re requesting a hardware accelerated renderer with vsync enabled. We’ll get back an SDL_Renderer* which will be NULL if something went wrong. If an error does occur we need to clean up anything we’ve previously created and quit SDL before exiting the program.
+## 创建一个渲染器
+现在我们可以创建一个渲染器并使用SDL_CreateRenderer在窗口中进行绘制。这个函数将渲染器与窗口进行关联，需要传入渲染器的驱动索引（或-1选择第一个符合需求的驱动）和渲染器所需的各种标志。在这里，我们请求带有垂直同步硬件加速的渲染器。我们得到一个PSDL_Renderer指针，如果该指针为nil则表示发生了错误。如果发生错误，我们需要清理我们以前创建的任何东西，并在退出程序之前退出SDL。
 
 ```pascal
   ren := SDL_CreateRenderer(win, -1, SDL_RENDERER_ACCELERATED or SDL_RENDERER_PRESENTVSYNC);
