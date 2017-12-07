@@ -1,7 +1,7 @@
-# Lesson 2: Don't Put Everything in Main
-In this lesson we’ll begin organizing our texture loading and rendering code from the previous lesson by moving them out of main and placing them into some useful functions. We’ll also write a simple generic SDL error logger and learn how images are positioned and scaled when rendering with SDL.
+# Lesson 2: 不要所有代码都放在主函数当中
+在本课中，我们将从上一课开始，组织纹理加载和渲染代码，将它们从主函数中移到一些有用的函数中。我们还将编写一个简单的通用SDL错误记录器，并学习在使用SDL进行渲染时如何定位和缩放图像。
 
-Let’s start by declaring some constants for our window width and height. We’ll need these later on when deciding how to position our images.
+让我们先声明一些窗口宽度和高度的常量。稍后将需要这些常量决定如何定位图像。
 
 ```delphi
 const
