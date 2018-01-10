@@ -6,14 +6,14 @@ Using TFMXCalendarControl<br>
 
 Chinese:<br>
 
-```delphi
+```pascal
 FMXCalendarControl1.SetMonthNames(TCnMonths);
 FMXCalendarControl1.SetWeekNames(TCnWeeks);
 ```
 
 English:<br>
 
-```delphi
+```pascal
 FMXCalendarControl1.SetMonthNames(TEnMonths);
 FMXCalendarControl1.SetWeekNames(TEnWeeks);
 ```
