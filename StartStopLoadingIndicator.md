@@ -18,3 +18,5 @@ end;
 press F9, run the application, click "Start/Stop" button
 
 ![Start Stop FMXLoadingIndicator](images/StartStopFMXLoadingIndicator.gif)
+
+**There's a new property "Active", you also can use thins property in the "Property Inspector" the start/stop the animation.**
