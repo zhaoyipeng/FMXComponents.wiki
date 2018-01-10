@@ -6,4 +6,6 @@ Welcome to the FMXComponents wiki!
 
 [Firemonkey Bezier Animation](FMXBezierAnimation)
 
+[TFMXCalendarControl](FMXCalendarControl)
+
 [Learning SDL](LearningSDL)
